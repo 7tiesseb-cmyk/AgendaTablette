@@ -99,7 +99,7 @@
 /* Tablettes */
 @media (max-width: 900px) {
     .clock-photo-layout {
-        grid-template-columns: 45% 55%;
+        grid-template-columns: 65% 35%;
         gap: 10px;
     }
 
