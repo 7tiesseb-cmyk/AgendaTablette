@@ -1,6 +1,19 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eaf3f6"><meta name="description" content="Horloge et agenda Google sur tablette"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css"><title>Mon Agenda</title></head><body><main class="layout"><section class="agenda card"><header class="top"></header><div class="heading"><div><h2 id="todayName">AUJOURD'HUI'</h2></div><span id="todayDate"></span></div><div id="todayEvents" class="events"></div><div class="heading"><div><h2 id="tomorrowName">DEMAIN</h2></div></div><div id="tomorrowEvents" class="events"></div><footer><button id="refresh" type="button">Actualiser</button><button id="disconnect" type="button" hidden>Déconnecter</button><div class="status" id="status" role="status">Mode démonstration</div><span id="updated"></span></footer></section>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eaf3f6"><meta name="description" content="Horloge et agenda Google sur tablette"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css"><title>Mon Agenda</title></head><body><main class="layout"><section class="agenda card"><header class="top"></header><div class="heading"><div><h2 id="todayName">AUJOURD'HUI'</h2></div><span id="todayDate"></span></div><div id="todayEvents" class="events"></div><div class="heading"><div><h2 id="tomorrowName">DEMAIN</h2></div></div><div id="tomorrowEvents" class="events"></div><footer><button id="refresh" type="button">Actualiser</button><button id="disconnect" type="button" hidden>Déconnecter</button>
+<button id="connect" type="button">Connecter Google</button>
+<button id="btnActiverSon" type="button">
+    🔔 Activer les alarmes
+</button>
+</footer>
+<div class="top">
+<div class="status" id="status" role="status">Mode démonstration</div><span id="updated"></span>
+<span id="statutAlarme" class="statut-alarme desactive">🔴 Alarmes désactivées</span>
+</div>
+</section>
 <section class="time card">
-<header class="top"><span class="pill">● Heure locale</span><button id="connect" type="button">Connecter Google</button></header>
+<header class="top"><span class="pill">● Heure locale</span>
+
+
+</header>
 <div class="clock-photo-layout">
 
         <!-- COLONNE GAUCHE : HORLOGE + DATE -->
