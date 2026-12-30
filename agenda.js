@@ -72,35 +72,39 @@
     // Jouer une sonnerie pendant 5 secondes
     function jouerSonnerie() {
 
-        if (!audioContext || audioContext.state !== 'running')
-            return false;
+    if (!audioContext || audioContext.state !== 'running')
+        return false;
 
-        const debut = audioContext.currentTime;
+    const debut = audioContext.currentTime;
 
-        for (let i = 0; i < 10; i++) {
+    // 20 bips sur 10 secondes
+    for (let i = 0; i < 20; i++) {
 
-            const oscillator = audioContext.createOscillator();
-            const gain = audioContext.createGain();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
 
-            oscillator.type = 'sine';
-            oscillator.frequency.value = 880;
+        oscillator.type = 'square';
 
-            oscillator.connect(gain);
-            gain.connect(audioContext.destination);
+        // Alternance de deux fréquences
+        oscillator.frequency.value =
+            i % 2 === 0 ? 500 : 700;
 
-            const t = debut + i * 0.5;
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
 
-            gain.gain.setValueAtTime(0, t);
-            gain.gain.linearRampToValueAtTime(0.25, t + 0.02);
-            gain.gain.setValueAtTime(0.25, t + 0.35);
-            gain.gain.linearRampToValueAtTime(0, t + 0.4);
+        const t = debut + i * 0.5;
 
-            oscillator.start(t);
-            oscillator.stop(t + 0.42);
-        }
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.15, t + 0.02);
+        gain.gain.setValueAtTime(0.15, t + 0.35);
+        gain.gain.linearRampToValueAtTime(0, t + 0.4);
 
-        return true;
+        oscillator.start(t);
+        oscillator.stop(t + 0.42);
     }
+
+    return true;
+	}
 
     // Vérifier les rendez-vous toutes les 15 secondes
     function verifierAlarmes() {
