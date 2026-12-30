@@ -70,42 +70,44 @@
     
 
     // Jouer une sonnerie pendant 5 secondes
-    function jouerSonnerie() {
+	let sonnerie = null;
+let minuterieSonnerie = null;
 
-    if (!audioContext || audioContext.state !== 'running')
-        return false;
+function jouerSonnerie() {
 
-    const debut = audioContext.currentTime;
-
-    // 20 bips sur 10 secondes
-    for (let i = 0; i < 20; i++) {
-
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-	
-	oscillator.type = 'triangle';
-	oscillator.frequency.value = 660;
-        //oscillator.type = 'square';
-
-        // Alternance de deux fréquences
-        //oscillator.frequency.value =  i % 2 === 0 ? 500 : 700;
-
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-
-        const t = debut + i * 0.5;
-
-        gain.gain.setValueAtTime(0, t);
-        gain.gain.linearRampToValueAtTime(0.15, t + 0.02);
-        gain.gain.setValueAtTime(0.15, t + 0.35);
-        gain.gain.linearRampToValueAtTime(0, t + 0.4);
-
-        oscillator.start(t);
-        oscillator.stop(t + 0.42);
+    // Arrêter une éventuelle sonnerie précédente
+    if (sonnerie) {
+        sonnerie.pause();
+        sonnerie.currentTime = 0;
     }
 
+    if (minuterieSonnerie) {
+        clearTimeout(minuterieSonnerie);
+    }
+
+    // Charger le fichier MP3
+    sonnerie = new Audio('sons/cuckoo.mp3');
+
+    // Volume : 100 %
+    sonnerie.volume = 1.0;
+
+    // Ne pas répéter automatiquement le MP3
+    sonnerie.loop = false;
+
+    // Démarrer la sonnerie
+    sonnerie.play().catch(erreur => {
+        console.error("Erreur lecture sonnerie :", erreur);
+        mettreAJourStatutAlarme('bloque');
+    });
+
+    // Arrêter après 10 secondes maximum
+    minuterieSonnerie = setTimeout(() => {
+        sonnerie.pause();
+        sonnerie.currentTime = 0;
+    }, 10000);
+
     return true;
-	}
+}
 
     // Vérifier les rendez-vous toutes les 15 secondes
     function verifierAlarmes() {
@@ -116,8 +118,8 @@
         const maintenant = Date.now();
 
         // 60, 51 et 42 minutes avant le rendez-vous
-        //const delais = [60, 51, 42];
-        const delais = [3,2,1];
+        const delais = [60, 51, 42];
+        //const delais = [3,2,1];
 
         for (const evenement of events) {
 
