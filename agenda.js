@@ -82,12 +82,13 @@
 
         const oscillator = audioContext.createOscillator();
         const gain = audioContext.createGain();
-
-        oscillator.type = 'square';
+	
+	oscillator.type = 'triangle';
+	oscillator.frequency.value = 660;
+        //oscillator.type = 'square';
 
         // Alternance de deux fréquences
-        oscillator.frequency.value =
-            i % 2 === 0 ? 500 : 700;
+        //oscillator.frequency.value =  i % 2 === 0 ? 500 : 700;
 
         oscillator.connect(gain);
         gain.connect(audioContext.destination);
